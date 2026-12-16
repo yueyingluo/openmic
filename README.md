@@ -170,6 +170,8 @@ python -m openmic.humor_benchmark compare --index artifacts/cfunset/index.jsonl
 
 `download` 支持续传并校验官方 SHA256。`baseline` 与 `cfunset` 使用同一生成协议；后者先从 CFunSet 训练划分检索候选，再调用一次模型筛选最多两条结构参考，所选 ID 保存在轨迹中。原始数据、派生索引、模型轨迹和密钥均位于 Git 忽略路径或 `.env` 中。
 
+**期末评估**　[研究结果和复现](evaluation/final/README.md) · [八页英文报告](evaluation/final/OpenMic-Evaluation.pdf) · [双语讲稿](evaluation/final/talk.md)。本轮比较同题结尾与停顿修改，听评经一名组员复听认可，未另行采集独立盲评分数。
+
 评估工具见 [evaluation](evaluation/README.md)。[V3 报告](evaluation/V3_REPORT.md)与[复现步骤](evaluation/V3_REPRODUCE.md)提供五档/连续文本接口、真实波形表达与可懂度评估、覆盖和失败状态。文本冻结确认准确率为 187/407 = 45.95%，50% 目标未达到；完整作品的真人幽默盲评仍待完成。公开短句表达/可懂度标签及实验性整段分数不能替代项目真人验证。
 
 ## 文档
