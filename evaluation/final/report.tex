@@ -1,0 +1,196 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage{fontspec,xeCJK,booktabs,tabularx,xcolor,graphicx,fancyhdr,hyperref,ragged2e}
+\setmainfont{Palatino}
+\setsansfont{Helvetica Neue}
+\setCJKmainfont{Hiragino Sans GB}
+\definecolor{ink}{HTML}{152841}\definecolor{teal}{HTML}{00766C}\definecolor{muted}{HTML}{46596E}\definecolor{pale}{HTML}{EBF5F3}\definecolor{rulecolor}{HTML}{CCDBE0}
+\hypersetup{colorlinks=true,urlcolor=teal,pdftitle={What makes a punchline work? OpenMic evaluation},pdfauthor={Zhengqi Sun}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{teal}\bfseries OPENMIC \enspace / \enspace EVALUATION}
+\fancyhead[R]{\sffamily\small\color{muted}Cognitive Reasoning \enspace · \enspace Team 1234}
+\fancyfoot[L]{\sffamily\small\color{muted}Zhengqi Sun \enspace 孙政奇 \hspace{5mm} 16 December 2026}
+\fancyfoot[R]{\sffamily\color{teal}\bfseries \thepage\enspace / \enspace 8}
+\renewcommand{\headrule}{\color{rulecolor}\hrule height 0.6pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\renewcommand{\arraystretch}{1.21}
+\newcommand{\hd}[2]{\noindent{\sffamily\color{teal}\bfseries\small #1}\par\vspace{2pt}{\sffamily\bfseries\fontsize{24}{27}\selectfont #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{5pt}{\sffamily\color{teal}\large\bfseries #1}\par\nopagebreak}
+\newcommand{\smallnote}[1]{{\small\color{muted}#1\par}}
+\newcommand{\callout}[1]{\par\begingroup\setlength{\fboxsep}{11pt}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-22pt\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\barx}[1]{\textcolor{teal}{\rule{#1mm}{6pt}}}
+\setCJKsansfont{Hiragino Sans GB}\linespread{1.10}\begin{document}\color{ink}\raggedright
+\hd{01 \quad RESEARCH QUESTION}{What makes a punchline work?}
+\callout{\textbf{“Uncle, you go first.”} I make my move. My nephew asks if he can take a move back. “No takebacks,” I tell him. He picks up my piece. \textbf{“Then I'll take yours back.”}\\[4pt]
+\small OpenMic 27V, condensed translation. The Chinese ending is “那我悔你的。”}
+The child has yet to play. Only the final word makes the opening invitation relevant again. We asked whether endings that give an earlier detail a new role also do better in existing humor judgments. We then used that question to revise a script and a recording.
+\sub{A rule a writer can use}
+Read up to the reveal and identify a specific detail. What would a listener ordinarily assume about it? After the reveal, what else can the detail mean, or what unexpected consequence does it produce? Mark a link only if the second reading or consequence can be explained from the text. A repeated noun, a stock comparison or an unrelated surprise alone does not qualify.
+This rule draws on studies of garden-path jokes, in which the reader revises an initial interpretation [1]. We also allow a concrete reversal of an earlier goal. Wordplay and observational humor can succeed without this particular pattern.
+\sub{What the four comparisons show}
+\par\noindent\begin{tabularx}{\linewidth}{@{}p{37mm}X@{}}
+\toprule
+\textbf{Evidence} & \textbf{What we can conclude}\\\midrule
+3,365 jokes & Jokes with an existing bridging-inference label averaged 3.06 versus 2.74 on the source's five-point scale.\\
+320 completions & Within the same setup, endings marked by our model as giving an earlier detail a new role more often matched or beat the human original in published ratings.\\
+300 project drafts & On 50 matched topics, V39 scored at least four in both orders on 29 topics. The basic prompt did so on ten.\\
+Audio edits & The human-reviewed assessment found that shorter pauses helped continuity. The ending still lacked a concrete payoff.\\\bottomrule
+\end{tabularx}\par\vspace{3pt}
+\sub{Scope}
+This retrospective study examines existing writing strategies. A multimodal model coded links and rated recordings. \textbf{Human review.} One team member listened to the recordings and endorsed the overall assessment. The scores remain the model's. The external corpora supply human ratings for their own texts. The team spreadsheet does not identify its raters.
+\newpage
+\hd{02 \quad EXTERNAL EVIDENCE}{Comparing endings for the same setup}
+\textbf{First check.} In the CMHL corpus [2], 212 of 607 jokes tagged 橋介推論 received four or five points, compared with 610 of 2,758 untagged jokes (34.9\% vs. 22.1\%). The raw mean gap was 0.32 points. A descriptive regression adjusting for log length, other skill and intent tags, and 100-row blocks gave 0.20 points. The original label and our link rule overlap conceptually but differ in definition. Each joke had one source annotator.
+\sub{Holding the setup fixed}
+The CCL workbook [3] supplies model completions and human ratings relative to an original ending. We kept the 197 groups with exactly matching stripped setups and original endings across four systems. We sampled two disjoint sets of 40 groups, retaining all four completions per group. A single model saw the setup and shuffled endings without a score or generator column. We recorded binary links before joining each batch to its ratings.
+\callout{\textbf{Question for an ending.} Can we point to a specific earlier cue and explain the new reading or consequence it supports?\\[3pt]
+\textbf{Outcome.} A published rating of 1 or 2 means roughly as funny as the human original or funnier. Ratings of 0 and $-1$ fall below that standard.}
+\par\noindent\begin{tabularx}{\linewidth}{@{}lrrrX@{}}
+\toprule
+\textbf{Sample} & \textbf{Link} & \textbf{No link} & \textbf{Setups} & \textbf{Within-setup gap}\\\midrule
+First 40 & 39/54 & 42/106 & 31 & +30.6 pp [10.8, 50.0]\\
+Next 40 & 33/51 & 38/109 & 34 & +34.3 pp [16.7, 51.5]\\
+\textbf{Pooled} & \textbf{72/105} & \textbf{80/215} & \textbf{65} & \textbf{+32.6 pp [19.2, 45.6]}\\\bottomrule
+\end{tabularx}\par\vspace{3pt}
+\smallnote{Fractions use every ending. For the gap, subtract the unlinked pass rate from the linked rate within each setup, then average equally across setups with both kinds. Fifteen setups lacked one kind. Intervals use 20,000 bootstrap resamples of setups, seed 42. pp denotes percentage points.}
+\sub{Where the rule fails}
+Among the 65 comparable setups the difference was positive for 39, negative for 15 and zero for 11. The pooled gap was +26.8 points in a linear probability model adjusting for setup, generator and log ending length. In the second batch one of four generators showed a small reversal. We cannot isolate a causal mechanism from writing quality or coding judgment.
+\smallnote{The model had seen aggregate summaries and some examples. The second batch checks the pattern on different items in the same dataset. Independent recoding would address a separate source of uncertainty.}
+\newpage
+\hd{03 \quad TEXT GENERATION}{Which drafts would we keep?}
+Each of 50 topics has six drafts and two scores in reversed presentation orders. A one-pass cutoff of four changes the decision on 96 of 300 drafts. In 74 cases only the later position clears it, and in 22 only the earlier one does. Order, context and repeated assessment may all contribute. Position effects are also documented for model judges [4].
+\sub{One retrospective screening rule}
+Keep a draft for content review when both scores reach 4/5. The cutoff is motivated by the team's existing humor gate. It screens for consistency at that threshold. A passing draft can still fail the production checks.
+\par\noindent\begin{tabularx}{\linewidth}{@{}Xrrl@{}}
+\toprule
+\textbf{Writing condition} & \textbf{Mean} & \textbf{Kept} & \textbf{Share of 50 topics}\\\midrule
+A \quad Basic prompt & 3.36 & 10 & \barx{12}\enspace 20\%\\
+S \quad Story & 3.54 & 17 & \barx{20.4}\enspace 34\%\\
+P \quad Character replies & 3.54 & 17 & \barx{20.4}\enspace 34\%\\
+E \quad Ending edit & 3.71 & 26 & \barx{31.2}\enspace 52\%\\
+F \quad Training reference & 3.43 & 16 & \barx{19.2}\enspace 32\%\\
+V \quad V39 with matched reference & 3.80 & 29 & \barx{34.8}\enspace 58\%\\\bottomrule
+\end{tabularx}\par\vspace{3pt}
+V39 beat A on mean score by 0.44 points [0.22, 0.66]. The retention gap was +38 percentage points [16, 58]. Against E the gap was +6 points [$-14$, 26]. Both comparisons use topic resampling. V39 was longer than A on average, 165 vs. 123 Chinese characters. Seventeen of its 29 retained drafts had format warnings. E had none among its 26.
+\sub{Can the same cue help us diagnose project drafts?}
+We coded all 100 A and V drafts in shuffled order. Earlier analysis had exposed scores and examples, so this is exploratory. A link was recorded in 31 A drafts and 41 V drafts. Within A, linked drafts averaged 3.50 vs. 3.13. Within V, they averaged 3.87 vs. 3.50. Adjusting for topic, condition and log length leaves a 0.15-point association. Some high-scoring drafts had no tagged link. A single mechanism cannot explain every rating.
+\callout{\textbf{One revision of 10E.} A club promises to teach me to say no. The original closes by summarizing how I was recruited. Try giving the recruiter one more question.\\[3pt]
+“Do you want to think it over?” I finally manage to say “No.” He takes the form. “Great, you're in.”\\[3pt]
+\small See page 8 for the comparison of three synthesized versions.}
+\newpage
+\hd{04 \quad AUDIO AND FEEDBACK}{Where should the pause go?}
+The team excerpt ends at “不是灵感，是情绪” (“Not inspiration. A feeling.”). The team’s script notes identify anxiety as the intended payoff. Playing only the excerpt withholds that payoff. A longer pause can highlight the contrast while leaving its meaning unresolved.
+\sub{One recording, five versions}
+We changed only runs of digital silence in the first performance recording from the team repository [6]. Every intervening PCM segment matches the source exactly. One model rated the clips. A team member listened and endorsed the overall assessment. Humor uses 1 (none) to 5 (very funny).
+\par\noindent\begin{tabularx}{\linewidth}{@{}lrrX@{}}
+\toprule
+\textbf{Version} & \textbf{Seconds} & \textbf{Humor} & \textbf{Model listening observation}\\\midrule
+Source & 20.10 & 2 & Long gaps repeatedly reset the setup.\\
+A & 19.78 & 2 & A 0.2 s gap keeps the final contrast close.\\
+B & 20.38 & 2 & A 0.8 s gap stresses the answer but signals it early.\\
+C & 20.38 & 2 & The extra 0.6 s after “document” stalls the story.\\
+Edit & 16.40 & 2 & Shortening the six earlier gaps keeps the question and answer together. The last noun remains vague.\\\bottomrule
+\end{tabularx}\par\vspace{3pt}
+These are programmed zero runs, not measured perceptual boundaries. B and C hold total time fixed. A Mandarin study found that performers lengthened pre-punchline pauses, yet manipulating that duration alone produced no significant funniness difference in its listening experiment [5]. Our example cannot establish a population result.
+\sub{Send the next change to the writer}
+\callout{Keep the premise that the document stayed closed for two weeks. Replace the abstract feeling with a concrete signal.\\[3pt]
+\textbf{Try this ending.} “I was waiting for inspiration. At 11:58 the website said, ‘Two minutes left.’ There it was.”\\[3pt]
+\small We synthesized this rewrite separately for the listening check on page 8.}
+On new topics, compare a routine and a diagnosis-guided rewrite of the same draft, each read plainly and with controlled delivery. Assign one version per story per listener. Collect first-hearing humor before asking about the cue. Compare equal-weight story differences and report failed renders. The current human check covers the overall assessment.
+\sub{Sources}
+\smallnote{\href{https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2015.00550/full}{[1] Mayerhofer \& Schacht (2015), From incoherence to mirth.}
+\quad \href{https://aclanthology.org/2020.lrec-1.168/}{[2] Tseng et al. (LREC 2020), Chinese humor corpus.}
+\quad \href{https://aclanthology.org/2025.ccl-1.3/}{[3] Jiang \& Ying (CCL 2025), Humor generation.}
+\quad \href{https://aclanthology.org/2024.acl-long.511/}{[4] Wang et al. (ACL 2024), Evaluator position bias.}
+\quad \href{https://www.isca-archive.org/speechprosody_2026/zhong26_speechprosody.html}{[5] Zhong \& Wu (Speech Prosody 2026), Mandarin pauses.}
+\quad \href{https://github.com/yueyingluo/openmic/tree/c15a6519f261b06ea7e9afb6fac95cd66d441aea}{[6] Team OpenMic, c15a651.} Project scores from the team's 300-draft export. Aggregate checks accompany the report.}
+\newpage
+\hd{05 \quad SCORING GUIDE}{How funny is the finished performance?}
+\callout{\textbf{The primary outcome is H.} After listening to a complete work, give one overall humor rating before discussing individual cues. T and D help locate the next edit. Adding the three scores would count the same joke several times.}
+\sub{Three questions at different stages}
+\textbf{T / Written humor.} Read the unmarked script. How funny is it on the page? Identify the line that changes the reading of an earlier detail. Mark the first point at which the answer has already become obvious. A joke need not use a reversal to earn a high score.
+
+\textbf{D / Delivery.} Does the performance help the joke come across? Listen for a clear focus word, a pause in a useful place and a voice appropriate to the character. Recheck missed words, distracting changes of voice and spoken stage directions separately.
+
+\textbf{H / Overall humor.} Considering everything heard, how funny was the result? An easy-to-follow piece can still have a weak ending. Score the actual listening unit and label it as an excerpt or a complete work.
+\par\noindent\begin{tabularx}{\linewidth}{@{}lXX@{}}
+\toprule
+& \textbf{T or H} & \textbf{D}\\\midrule
+1 & No clear comic payoff & Delivery obscures a key line\\
+2 & An attempt at humor, little payoff & Timing or tone distracts\\
+3 & One effective comic moment & Clear, with little added effect\\
+4 & Strong turn or several laughs & A cue strengthens the turn\\
+5 & Exceptional for its length & Repeated cues strengthen the set\\\bottomrule
+\end{tabularx}\par
+\sub{How to compare versions}
+For each version, average valid ratings within a work, then average works within a topic and weight topics equally. Report counts. Leave missing outcomes blank. Compare the same topics. To study a timing change, hold the script and speech samples fixed and compute the change in H for each matched item. D is a separate judgment of delivery, not the difference between listening and reading.
+\sub{How did we check the listening assessment?}
+One multimodal model supplied the ratings and comments. It had seen the scripts and condition labels and heard some clips repeatedly. \textbf{One team member then listened through the recordings and endorsed the assessment overall.} This qualitative check supplied no separate item scores. We report the original ratings and leave inter-rater agreement and human mean opinion scores unestimated.
+\newpage
+\hd{06 \quad REVIEW RESULTS}{Two edits solved different problems}
+\textbf{Four early complete works.} We verified the original text and audio against the stored hashes. The model's mean H was 1.25/5 for these four early works. They predate the current writing study.
+\sub{Two recurring problems}
+\textbf{Giving away the answer.} In the alarm story the introduction named the person who woke up. The narrator then asked us to guess. The longer version also drifted into advice on time management.
+
+\textbf{Turning a scene into an outline.} In the canteen story, spoken section headings interrupted the action. Repeating the accusation of cutting in line added no new consequence. Try putting the narrator in charge of finding the shortest queue.
+\sub{Recutting the alarm story}
+We kept three spans of the original audio in sequence, removed the giveaway and stopped immediately after the answer. The only person awake is the one with no reason to get up early.
+\callout{\textbf{Alarm story, 138.67 to 26.62 seconds.} The model found the recut funnier. Length, wording and context changed together. This illustrates a revision, not a controlled effect size.\\[5pt]
+\textbf{Deadline excerpt, 20.10 to 16.40 seconds.} With the words fixed, D rose from 2 to 4. T and H both stayed at 2. The delivery now carried the contrast more clearly, but the answer was still vague.}
+\sub{Which full scripts should go back to the voice team?}
+The five scripts from the October 26 JYB run averaged T 3.4. We have no matched finished recordings for these scripts. D and H remain unreported.
+\par\noindent\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+\textbf{Script} & \textbf{What to preserve or change}\\\midrule
+Group project & A pair of parentheses quietly transfers work to one student. Keep the callback and cut its explanation.\\
+Gym card & Three visits make each workout costlier than a private lesson. Bring the calculation back at renewal.\\
+Deadline & Preserve the first-week preview in week ten. Trim the list of imaginary degrees.\\
+Canteen & Let the server praise a decisive choice, then ask for a portion size. Stop there.\\
+Shopping & Follow one purchase into a refund request rather than starting another anecdote.\\\bottomrule
+\end{tabularx}
+
+\newpage
+\hd{07 \quad PREDICTION CHECK}{Can a model recognize the turn?}
+We trained ridge regressions to predict existing ratings. Each row uses the same test items across models. Surface features include length and punctuation. The semantic model adds a frozen Chinese BGE embedding. We then tested two additions separately. One uses eight automatic cues, including character overlap and semantic distance. The other uses one explicit annotation of a connection.
+\sub{Rank correlation with the held-out scores}
+\begin{tabularx}{\linewidth}{@{}Xrrrrr@{}}
+\toprule
+\textbf{Test set} & \textbf{N} & \textbf{Surface} & \textbf{Semantic} & \textbf{+ Auto} & \textbf{+ Label}\\\midrule
+CMHL, 16 clusters & 407 & .189 & .301 & .298 & .309\\
+CCL, second batch & 160 & .124 & .088 & .056 & \textbf{.287}\\
+OpenMic, all drafts & 300 & .435 & .426 & .404 & ---\\
+OpenMic, A and V & 100 & .543 & .538 & .493 & .631\\\bottomrule
+\end{tabularx}\par
+\smallnote{Spearman's $\rho$. CMHL uses a previously prepared subset of 2,590 items. CCL trains on the first 40 setups and tests on the other 40. Project predictions hold out one of five genres at a time. A and V form a subset of the 300 drafts. Only those two conditions have a link annotation.}
+\sub{Which ending should a writer keep?}
+\callout{On CCL, adding the model-coded link raised within-setup ranking accuracy from \textbf{59.4\% to 67.8\%}. Automatic cues gave 58.8\%. After excluding tied ratings we weighted 39 setups equally. The 8.4-point gain remains uncertain (95\% interval $-1.3$ to $+18.3$ points).}
+CCL mean absolute error fell from .732 to .668 with the label. The change in rank correlation was +.199, with a 95\% interval of [.053, .350] from 3,000 paired resamples of test setups. These intervals hold predictions fixed. For A and V the interval included zero, and pair accuracy fell from 79.5\% to 75.0\%.
+\sub{Where the extra information comes from}
+The CCL and project labels require a separate model judgment at test time. CMHL uses its own bridging tag, which shares a rater with the target. We had explored the data before fitting these regressions. This is a retrospective check. The automatic cues did not consistently improve prediction.
+\sub{Checking error on the project scale}
+Across all 300 project drafts the surface, semantic and automatic models missed the two-order mean by .390, .390 and .395 points on average. Predicting only the training mean for each writing system missed by .425. The small differences between text models give little reason to adopt a more complex score.
+\par\smallnote{We use the connection as a question for revision. The final humor judgment still comes from listening. Encoder and reproduction details are supplied with the experiment files.}
+\newpage
+\hd{08 \quad REVISION AND LISTENING}{What changed when we tried it?}
+\textbf{Returning to draft 10E.} A student wants to learn to say no. In the original ending the student fills out a membership form and complains about it. In a routine rewrite, the first skill the student plans to practice is quitting the club.
+\callout{The recruiter asks, “Do you need more time to think?”\\
+The student finally says, “No!”\\
+The recruiter takes the form. “Great. Welcome to the club.”}
+Using one synthetic voice, the reviewer preferred this ending to both the original and the routine rewrite. The student's refusal now works against the student's goal. For the deadline story, restoring the anxiety line worked as well as the 11:58 rewrite.
+\sub{Six new setups, two endings, two pauses}
+We wrote two endings for each new setup. One attempted to give a concrete detail a new role. We synthesized the setup and each ending once with Tingting. We inserted either 200 or 800 ms of silence between them and verified identical speech samples within each pair.
+\begin{tabularx}{\linewidth}{@{}Xrrrrrr@{}}
+\toprule
+\textbf{Mean over six setups} & \textbf{H} & \textbf{D} & \textbf{Natural} & \textbf{Pause} & \textbf{Stress} & \textbf{Affect}\\\midrule
+Routine, 200 ms & 2.67 & 3.00 & 3.00 & 3.17 & 2.83 & 2.00\\
+Routine, 800 ms & 2.67 & 3.17 & 3.00 & 3.33 & 2.83 & 2.17\\
+Revised, 200 ms & 3.67 & 3.17 & 2.83 & 3.50 & 2.67 & 2.17\\
+Revised, 800 ms & 3.83 & 3.33 & 2.83 & 3.50 & 2.67 & 2.50\\\bottomrule
+\end{tabularx}\par
+Across six stories, five rewrites scored higher and one tied (mean H change +1.08). Eleven of twelve pause pairs tied. Only the anxious student's request to skip a social exercise benefited in H from a longer hesitation. The request itself completed the exercise.
+\sub{What this pilot can tell the team}
+The same multimodal model helped write and review these items, with repeated exposure. The revised endings also differ in wording and imagery. Use these scores to select edits for further testing. The team's actual recordings are assessed separately on pages 4--6.
+\par\smallnote{\textbf{Team excerpt.} For naturalness, pause fit, stress and affect, the plain reading scored 4/4/3/3, the first performance 3/2/4/4 and the tighter edit 4/4/4/4. All three had H 2.}
+\smallnote{One team member listened and endorsed the overall assessment. No independent human scores or MOS were collected. The separate questionnaire asks about humor first.}
+
+\end{document}
