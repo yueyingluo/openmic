@@ -1,0 +1,8 @@
+# Python 3.11 or 3.12. Local rendering, audio checks and numeric analysis.
+numpy==1.26.4
+scipy==1.15.3
+soundfile==0.13.1
+pyloudnorm==0.2.0
+imageio-ffmpeg==0.8.2
+sherpa-onnx==2.0.4
+pypinyin==0.55.0

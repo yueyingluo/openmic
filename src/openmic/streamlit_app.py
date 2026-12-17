@@ -1,5 +1,6 @@
 """Streamlit UI for the OpenMic multi-agent text-to-audio pipeline."""
 
+import json
 import os
 from pathlib import Path
 
@@ -7,13 +8,8 @@ import streamlit as st
 
 from openmic.autogen_v02 import AutoGenConfig, AutoGenV02Workflow
 from openmic.humor_adaptation import DEFAULT_ADAPTATION_PROBABILITY
-from openmic.models import AgentMessage, ProjectRequest, WorkflowResult
-from openmic.tts import (
-    SYSTEM_VOICES,
-    SiliconFlowTTS,
-    TTSConfig,
-    extract_spoken_script,
-)
+from openmic.models import AgentMessage, ProjectRequest
+from openmic.dylan import script_from_result, synthesize
 from openmic.workflow import OpenMicWorkflow
 
 
@@ -24,20 +20,17 @@ STYLE_OPTIONS = {
 }
 
 
-def _message(result: WorkflowResult, agent: str) -> str:
-    matches = [item.content for item in result.messages if item.agent == agent]
-    return matches[-1] if matches else ""
-
-
 def _reset_audio() -> None:
     st.session_state.pop("audio", None)
     st.session_state.pop("audio_meta", None)
+    st.session_state.pop("audio_report", None)
+    st.session_state.pop("subtitles", None)
 
 
 def main() -> None:
     st.set_page_config(page_title="OpenMic", page_icon="🎙️", layout="wide")
     st.title("🎙️ OpenMic")
-    st.caption("AutoGen 0.2 多智能体中文脱口秀生成 + CosyVoice2 语音合成")
+    st.caption("AutoGen 0.2 多智能体中文脱口秀生成 + 微调版 Qwen3-TTS Dylan 语音合成")
 
     with st.sidebar:
         st.header("运行设置")
@@ -83,6 +76,8 @@ def main() -> None:
 
     if generate:
         _reset_audio()
+        for key in ("workflow_result", "performance_text", "performance_error", "approved_text"):
+            st.session_state.pop(key, None)
         request = ProjectRequest(
             topic=topic,
             style=STYLE_OPTIONS[style_label],
@@ -130,10 +125,12 @@ def main() -> None:
                     result = OpenMicWorkflow().run(request, on_message=show_message)
             progress.progress(1.0, text="多智能体协作完成")
             st.session_state["workflow_result"] = result
-            st.session_state["performance_text"] = extract_spoken_script(
-                _message(result, "PerformanceCoach")
-                or _message(result, "JokeWriter")
-            )
+            try:
+                body = script_from_result(result, mock=backend == "mock")
+                st.session_state["performance_text"] = body
+                st.session_state["approved_text"] = body
+            except ValueError as exc:
+                st.session_state["performance_error"] = str(exc)
         except Exception as exc:
             st.error(f"脚本生成失败：{exc}")
 
@@ -158,28 +155,24 @@ def main() -> None:
                 st.markdown(item.content)
 
         st.subheader("语音合成")
-        current_text = st.session_state.get("performance_text", "")
-        cleaned_text = extract_spoken_script(current_text)
-        if cleaned_text != current_text:
-            st.session_state["performance_text"] = cleaned_text
+        if st.session_state.get("performance_error"):
+            st.warning(st.session_state["performance_error"])
+            return
         performance_text = st.text_area(
-            "TTS 文本（可以手动修改）",
-            key="performance_text",
-            height=320,
+            "TTS 文本（可以手动修改）", key="performance_text", height=320, on_change=_reset_audio,
         )
-        voice_label = st.selectbox("音色", list(SYSTEM_VOICES), index=0)
-        speed = st.slider("语速", 0.75, 1.50, 1.0, 0.05)
-
+        if performance_text != st.session_state["approved_text"]:
+            st.info("当前使用手动编辑稿。上方质检分数对应原稿。")
+        st.caption("OpenMic 微调版 Dylan · 语速和重音随脚本标记变化 · 16 kHz 单声道")
         if st.button("生成 16 kHz WAV", type="primary"):
+            _reset_audio()
             try:
-                config = TTSConfig.from_env()
-                voice = f"{config.model}:{SYSTEM_VOICES[voice_label]}"
-                with st.spinner("CosyVoice2 正在合成语音……"):
-                    audio = SiliconFlowTTS(config).synthesize(
-                        performance_text,
-                        voice=voice,
-                        speed=speed,
+                with st.spinner("Dylan 正在逐句合成、校对和混音……"):
+                    audio, report, subs = synthesize(
+                        performance_text, source_id=result.adaptation_source_id,
                     )
+                st.session_state["audio_report"] = report
+                st.session_state["subtitles"] = subs
                 st.session_state["audio"] = audio.audio
                 st.session_state["audio_meta"] = audio
             except Exception as exc:
@@ -188,7 +181,13 @@ def main() -> None:
         if st.session_state.get("audio"):
             audio = st.session_state["audio"]
             meta = st.session_state["audio_meta"]
+            report = st.session_state["audio_report"]
+            if report["review"]:
+                st.warning("建议核听下列句子 " + "、".join(report["review"]))
             st.audio(audio, format=meta.media_type)
+            st.download_button("下载字幕", st.session_state["subtitles"], "openmic.srt")
+            st.download_button("下载合成记录", json.dumps(report, ensure_ascii=False, indent=2),
+                               "openmic.json", "application/json")
             st.download_button(
                 "下载 WAV",
                 data=audio,

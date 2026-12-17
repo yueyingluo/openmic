@@ -22,7 +22,7 @@ STYLE_ALIASES = {
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         description="Generate Chinese stand-up comedy with the OpenMic workflow",
-        epilog="TTS performance controls: python -m openmic tts --help",
+        epilog="已标注的脚本请用 python -m openmic.dylan --help，历史实验见 python -m openmic tts --help",
     )
     parser.add_argument("--topic", required=True, help="生活主题")
     parser.add_argument(
@@ -54,6 +54,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--adaptation-probability", type=float, default=None,
                         help=f"CFunSet原例改编概率0..1，默认{DEFAULT_ADAPTATION_PROBABILITY}（可用环境变量覆盖）；0参考后自主创作，1每次尝试改编")
     parser.add_argument("--adaptation-seed", type=int, default=None, help="复现改编分支抽样")
+    parser.add_argument("--wav", type=Path, help="质检通过后用微调版 Dylan 导出 WAV、字幕和合成记录")
     return parser
 
 
@@ -103,6 +104,12 @@ def main(argv=None) -> None:
     )
     if result.validation_issues:
         print("本地脚本检查未通过：" + "；".join(result.validation_issues))
+
+    if args.wav:
+        from openmic.dylan import save, script_from_result, synthesize
+
+        body = script_from_result(result, mock=args.backend == "mock")
+        save(args.wav, synthesize(body, source_id=result.adaptation_source_id))
 
 
 if __name__ == "__main__":
