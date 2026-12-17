@@ -1,5 +1,7 @@
 # 任务二：当前优化与验收边界
 
+另见 [V44 选稿与返稿评测](task2-v44/README.md)。该报告收录本地实验分支对 50 题的同题重评、评分偏差检查和匿名试读页。下文说明仓库内的生成协议。
+
 本地生成协议：`cfunset-craft-v39-character-and-ending`。这是一套 CFunSet 检索、提示工程和评审流程，没有对 DeepSeek 做 LoRA 微调。实际初稿生成器为 `deepseek-flash`，审稿及修订使用 `deepseek-v4-pro`。二者属于同一供应商，模型意见不能充当独立人类评价。
 
 ## 按课程要求核对
