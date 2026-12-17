@@ -1,6 +1,6 @@
 # OpenMic
 
-OpenMic 是一个基于 AutoGen 0.2 的多智能体中文脱口秀生成系统。用户输入生活主题、表演风格、目标时长和受众后，五个 Agent 协作生成脚本、完成质量检查，并通过 CosyVoice2 输出可播放的 16 kHz WAV 音频。
+OpenMic 用 AutoGen 0.2 协作生成中文脱口秀。输入主题、风格、时长和受众，五个 Agent 完成创作、表演标注和质检，再由微调版 Qwen3-TTS Dylan 将本次文稿合成为 16 kHz 单声道 WAV。
 
 课程要求：[OpenMic 项目页](https://yzhu.io/courses/core/projects/openmic/)
 
@@ -11,7 +11,7 @@ OpenMic 是一个基于 AutoGen 0.2 的多智能体中文脱口秀生成系统�
 - 质量不达标时返回 JokeWriter，最多重写 2 次；
 - Streamlit 页面展示实时协作过程、脚本、评分和返工次数；
 - 清理模型回复中的说明性前后缀，只将可表演脚本送入 TTS；
-- CosyVoice2 语音合成，支持 8 种音色、语速调节、播放和 WAV 下载；
+- 微调版 Dylan 读取表演标记，逐句合成和核对，支持播放及下载 WAV、SRT 和逐句记录。
 - Mock 后端和自动化测试，无 API Key 也能验证系统流程。
 
 ## 系统流程
@@ -28,7 +28,7 @@ JokeWriter ── setup、punchline 与 callback
 PerformanceCoach ── 停顿、重音、语速与情绪标记
    ↓
 QualityController
-   ├── APPROVED → 脚本清理 → CosyVoice2 → WAV
+   ├── APPROVED → 核对台词 → 微调版 Dylan → 逐句检查与拼接 → WAV / SRT / JSON
    └── REVISION_REQUIRED → JokeWriter（最多 2 次）
 ```
 
@@ -39,7 +39,7 @@ QualityController
 - Python 3.9+
 - `autogen-agentchat==0.2.40`
 - 一个 OpenAI-compatible LLM endpoint
-- 如需语音：支持 `/audio/speech` 的 TTS endpoint
+- 实时语音使用支持 BF16 的 CUDA GPU。先按 [Dylan 安装与模型下载](docs/DYLAN.md) 准备本地权重。仅生成文本、复核统计或回放成片可用 CPU。
 
 不要混用 AutoGen 0.4 示例，也不要另外安装旧教程中的 `pyautogen`。
 
@@ -62,16 +62,11 @@ OPENMIC_API_KEY=your-key
 OPENMIC_BASE_URL=https://your-llm-endpoint.example/v1
 OPENMIC_MODEL=your-model
 
-# 如果 TTS 与 LLM 使用不同 endpoint，再单独填写下面两项
-TTS_API_KEY=your-tts-key
-TTS_BASE_URL=https://api.siliconflow.cn/v1
-TTS_MODEL=FunAudioLLM/CosyVoice2-0.5B
-TTS_VOICE=FunAudioLLM/CosyVoice2-0.5B:alex
-TTS_FORMAT=wav
-TTS_SAMPLE_RATE=16000
+# 可选的语音资源根目录
+OPENMIC_DYLAN_ROOT=artifacts/dylan
 ```
 
-也可以使用 `LLM_API_KEY`、`LLM_BASE_URL`、`LLM_MODEL`。若未设置 `TTS_API_KEY` 和 `TTS_BASE_URL`，TTS 会复用 LLM 的 Key 和 endpoint。
+文本服务也支持 `LLM_API_KEY`、`LLM_BASE_URL`、`LLM_MODEL`。Dylan 由本地模型推理。
 
 ## 启动页面
 
@@ -85,7 +80,7 @@ streamlit run src/openmic/streamlit_app.py
 - **真实 AutoGen**：调用 `.env` 中配置的 LLM；
 - **Mock**：不调用外部模型，适合开发和演示流程。
 
-生成脚本后，可以检查 Agent 协作轨迹、编辑送入 TTS 的文本、选择音色和语速，再生成并下载 WAV。
+真实模式默认使用 CFunSet。请先按[下文](#cfunset-中文幽默生成)准备索引。质检通过后检查本轮表演稿，点击“生成 16 kHz WAV”。台词可编辑，页面中的质检分对应原稿。
 
 ## 命令行运行
 
@@ -118,7 +113,13 @@ openmic --topic "宿舍借充电器" \
   --context "手机剩2%，室友桌上的充电器其实是我昨天借给他的；关系正常，不涉及偷窃。"
 ```
 
-命令行默认显示最终脚本和质检状态；加 `--verbose` 可查看五个 Agent 的完整轨迹。质量闭环与更严格的独立审稿见 [CFUNSET_CONTENT.md](docs/CFUNSET_CONTENT.md)。模型批准并不等于真人觉得好笑。语音合成目前从 Streamlit 页面触发。
+命令行默认显示最终脚本和质检状态；加 `--verbose` 可查看五个 Agent 的完整轨迹。质量闭环与更严格的独立审稿见 [CFUNSET_CONTENT.md](docs/CFUNSET_CONTENT.md)。模型批准并不等于真人觉得好笑。
+
+生成同一轮的语音、字幕和时间轴时，在任意主题的命令上增加 `--wav`。
+
+```bash
+python -m openmic --backend autogen --content-mode cfunset --topic "第一次学倒车" --wav artifacts/live/show.wav
+```
 
 `--duration` 可选 1–5 分钟，是时长上限参考；短情境可用 `--duration 1`，不要求填满。
 
@@ -133,7 +134,7 @@ PYTHONPATH=src python -m unittest discover -s tests -v
 - 五 Agent Mock 工作流与返工上限；
 - QualityController 分数解析；
 - Streamlit 主要交互；
-- TTS 请求参数、文本清理与 WAV Header 修复。
+- Dylan 动态新稿接入和质检、表演标记、历史 TTS 兼容性。
 
 每次推送到 `main` 或创建 Pull Request 时，GitHub Actions 会在 Python 3.9 环境运行同一组测试，并检查 AutoGen 版本为 `0.2.40`。
 
@@ -146,7 +147,9 @@ src/openmic/
 ├── engines/           # Mock 执行后端
 ├── models.py          # 输入、消息与结果模型
 ├── streamlit_app.py   # Streamlit 页面
-├── tts.py             # CosyVoice2 TTS 适配与文本清理
+├── dylan.py           # 表演计划、工作流交接、命令行
+├── dylan_audio.py     # Dylan 生成、双对齐、识别、混音
+├── tts.py             # 共享音频返回结构及历史 TTS 适配
 └── workflow.py        # Mock 工作流与路由
 
 tests/                 # 单元测试与 Streamlit AppTest
@@ -186,47 +189,13 @@ python -m openmic.humor_benchmark compare --index artifacts/cfunset/index.jsonl
 - [产品需求文档](docs/PRD.md)
 - [第一次项目分工会](docs/MEETING_01.md)
 - [真实模型 Smoke Test](docs/SMOKE_TEST.md)
-- [基础 TTS 管线](docs/TTS_PIPELINE.md)
+- [Dylan 贡献与使用](docs/DYLAN.md) · [微调与评测](docs/DYLAN_RESEARCH.md) · [给 CSW 的后续研究建议](docs/DYLAN_CSW.md)
 - [协作规范](CONTRIBUTING.md)
 
-## TTS 表演控制（JYB，02 版）
+## 历史音频实验
 
-精确停顿、情绪/重音/语速提示、四条件对照、ASR 辅助核查与人工盲评均整合在现有 `src/openmic/tts_*.py` 模块中。共享入口增加 `tts` 子命令，原生成命令和 csw 的基础 TTS 接口保留。
+下列路径保留早期实验和中期展示。正式演示统一使用上文的主页面或 `--wav`。两者都只加载微调版 Dylan，加载失败时报告错误。旧实验的独立命令仍可复查。
 
-扩展功能使用 **Python 3.11** 与下列依赖组合。在仓库根目录运行：
-
-```bash
-python -m pip install -e . -r requirements-jyb.txt
-python -m unittest discover -s tests -v
-python -m openmic tts plan --script examples/jyb_demo.txt --out artifacts/jyb/plan.json
-python -m openmic tts synth --script examples/jyb_demo.txt --backend tone --conditions baseline timing emotion performance --out artifacts/jyb/offline/shopping
-python -m streamlit run src/openmic/tts_app.py
-```
-
-`tone` 是无需 Key 的测试音，不能作为真实语音成绩。真实调用在本机 `.env` 配置密钥，生成音频和缓存不提交。
-
-- [Windows / Linux 完整运行说明](docs/JYB_USAGE.md)
-- [相对 csw 的贡献及整合方式](docs/JYB_CONTRIBUTION.md)
-- [02 版历史实测与局限](docs/JYB_RUN_02_RESULTS.md)
-- [02 版最终五主题稿件](examples/jyb_run_02/README.md)
-
-本次整理采用 `jyb_run_20261026_02` 的逻辑，尚未解决分段及情绪提示可能导致的音色漂移，不含后续音色稳定方案，也没有真人 MOS 提升结论。
-
-## TTS 后续累计更新（JYB）
-
-上节记录首次 02 版贡献。本次在其上增加与团队 CFunSet 文稿的交接、固定请求音色的舞台计划，以及逐句内容/端点检查后保留完整原始 PCM 的拼接层。新入口为 `openmic tts stage` 和 `openmic tts integrity`；旧四条件入口继续保留，不自动切换算法。
-
-```bash
-python -m pip install -e '.[evaluation]' -r requirements-jyb-delivery.txt
-python -m unittest discover -s tests -v
-python -m openmic tts stage plan --script examples/jyb_demo.txt --manual-script --out artifacts/jyb/stage/plan.json
-python -m openmic tts integrity plan --script examples/jyb_demo.txt --manual-script --stage-plan artifacts/jyb/stage/plan.json --out artifacts/jyb/integrity/plan.json
-```
-
-- [两阶段贡献和实现说明](docs/JYB_DELIVERY_UPDATE.md)
-- [Windows / Linux 安装与运行](docs/JYB_DELIVERY_USAGE.md)
-- [结果、来源与未完成项](docs/JYB_DELIVERY_RESULTS.md)
-- [同稿三版本试听](docs/jyb_audio_compare.html)（音频本机另存，不提交）
-- [中期共享 slides](presentation/midterm.html)（JYB 第8页，当前仅一页）· [英文稿](docs/JYB_MIDTERM_SCRIPT_EN.md) · [中文稿](docs/JYB_MIDTERM_SCRIPT_ZH.md)
-
-历史完整性轮接受 123/124 句，其中 119 自动、2 正字法审定、2 实际核听；三主题整稿可用，网购仍缺两个“啊”的一句未放行。未训练 TTS/latent，未完成 MOS 听评，也不声称全部课程验收已达标。
+- [早期 TTS 管线](docs/TTS_PIPELINE.md)
+- [02 版结果](docs/JYB_RUN_02_RESULTS.md)
+- [逐句完整性实验](docs/JYB_DELIVERY_RESULTS.md)
