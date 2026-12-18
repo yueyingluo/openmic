@@ -1,0 +1,445 @@
+{
+  "version": "1.0",
+  "description": "OpenMic CSW Delivery Study: Accent x Content, Personal Story Framing, and Pun Priming",
+  "speakers": {
+    "Uncle_Fu": {
+      "speaker": "Uncle_Fu",
+      "dialect": "standard_mandarin",
+      "label": "Mandarin (Uncle_Fu)"
+    },
+    "Dylan": {
+      "speaker": "Dylan",
+      "dialect": "beijing_dialect",
+      "label": "Beijing (Dylan)"
+    },
+    "Eric": {
+      "speaker": "Eric",
+      "dialect": "sichuan_dialect",
+      "label": "Sichuan (Eric)"
+    }
+  },
+  "delivery_modes": {
+    "neutral": {
+      "instruct": "请用平稳、中性的普通语速朗读。",
+      "pause_sec": 0.2,
+      "setup_speed": 1.0,
+      "punch_speed": 1.0
+    },
+    "standup": {
+      "instruct_use_item": true,
+      "pause_sec": 0.8,
+      "setup_speed": 1.04,
+      "punch_speed": 0.96
+    }
+  },
+  "study1_accent_x_content": [
+    {
+      "item_id": "s1_pr_01",
+      "topic": "闹钟与早八",
+      "category": "personal_roast",
+      "phonological_contrast": "none",
+      "pun_keywords": [],
+      "setup": "我为了赶早八，昨晚一口气定了七个闹钟，每隔三分钟响一次，感觉自己特别自律。",
+      "punchline": "结果早上真正叫醒我的不是闹钟，是我妈发微信问我怎么还没在宿舍楼下拿外卖。",
+      "standup_instruct": "请用轻松接地气的脱口秀口吻说，前句带着得意，后句带点自嘲反差。"
+    },
+    {
+      "item_id": "s1_pr_02",
+      "topic": "二手平台卖书",
+      "category": "personal_roast",
+      "phonological_contrast": "none",
+      "pun_keywords": [],
+      "setup": "学期末我把专业课教材挂在二手平台上，特意在标题里写了九成新、几乎没翻过，想卖个好价钱。",
+      "punchline": "买家私信我第一句就问，哥们儿，你这书里夹着的那张及格线算命符，能一起包邮吗。",
+      "standup_instruct": "请用接地气的吐槽语气说，像跟朋友现场聊自己的糗事，语气自然带笑意。"
+    },
+    {
+      "item_id": "s1_pr_03",
+      "topic": "校园健身房",
+      "category": "personal_roast",
+      "phonological_contrast": "none",
+      "pun_keywords": [],
+      "setup": "开学初我一咬牙办了张健身房年卡，心想每天下课去跑半小时，一个学期怎么也能瘦成闪电。",
+      "punchline": "后来算了一笔账，我一共去了三次，平均每次的成本比请私教在旁边喊加油还贵。",
+      "standup_instruct": "请用无奈又好笑的自嘲口吻说，前句充满斗志，后句带着算完账的心痛。"
+    },
+    {
+      "item_id": "s1_pr_04",
+      "topic": "期末赶论文",
+      "category": "personal_roast",
+      "phonological_contrast": "none",
+      "pun_keywords": [],
+      "setup": "导师让我写期末小论文，我建好文档、调好字体、甚至连致谢都打好了，整整两周再没打开过。",
+      "punchline": "直到昨晚十一点五十八分，提交系统弹出倒计时两分钟，我的灵感才突然准时上线。",
+      "standup_instruct": "请用大学生熬夜赶作业的生动吐槽语气说，节奏明快，包袱处略带戏剧张力。"
+    },
+    {
+      "item_id": "s1_pr_05",
+      "topic": "外卖满减凑单",
+      "category": "personal_roast",
+      "phonological_contrast": "none",
+      "pun_keywords": [],
+      "setup": "我半夜点外卖本来只想喝杯十二块的奶茶，发现满三十减五块，觉得不凑单简直亏了一个亿。",
+      "punchline": "最后为了省那五块钱，我硬生生点了四十二块钱的炸鸡，顺便还嫌起送费太高。",
+      "standup_instruct": "请用活灵活现的生活吐槽语气说，带着一点精打细算结果反而吃亏的滑稽感。"
+    },
+    {
+      "item_id": "s1_pr_06",
+      "topic": "食堂选菜焦虑",
+      "category": "personal_roast",
+      "phonological_contrast": "none",
+      "pun_keywords": [],
+      "setup": "每次中午去食堂我都站在窗口前排五分钟队，反复研究今天到底是吃黄焖鸡还是麻辣烫更划算。",
+      "punchline": "好不容易轮到我开口了，打饭阿姨微笑着告诉我，同学，你要的两个窗口刚才都卖完了。",
+      "standup_instruct": "请用略带纠结后瞬间崩溃的脱口秀口吻说，末尾模仿阿姨语气要轻快自然。"
+    },
+    {
+      "item_id": "s1_pun_01",
+      "topic": "难受与蓝瘦",
+      "category": "phonetic_pun",
+      "phonological_contrast": "n_l",
+      "pun_keywords": [
+        "难受",
+        "蓝瘦"
+      ],
+      "setup": "我南方室友失恋那天坐在阳台吹冷风，我递给他一罐冰镇蓝色功能饮料想安慰他几句。",
+      "punchline": "他接过罐子叹了口气说，这罐蓝瘦喝下去，心里确实更难受了。",
+      "standup_instruct": "请用俏皮幽默的脱口秀语气说，在谐音词处吐字清楚、略作强调。"
+    },
+    {
+      "item_id": "s1_pun_02",
+      "topic": "诗与私房钱",
+      "category": "phonetic_pun",
+      "phonological_contrast": "sh_s",
+      "pun_keywords": [
+        "诗",
+        "私"
+      ],
+      "setup": "我爸平时特爱背古诗，我妈每次问他年底发了多少奖金，他都背两句唐诗岔开话题。",
+      "punchline": "直到那天我妈翻出他书柜夹层里的银行卡，才明白他藏的根本不是诗，全是私房钱。",
+      "standup_instruct": "请用娓娓道来后突然点破双关的脱口秀语气说，字音要清晰分明。"
+    },
+    {
+      "item_id": "s1_pun_03",
+      "topic": "进厂与经常",
+      "category": "phonetic_pun",
+      "phonological_contrast": "in_ing",
+      "pun_keywords": [
+        "进",
+        "经"
+      ],
+      "setup": "找实习那阵我每天焦虑得不行，去问学长进了大厂之后是不是就再也不用愁工作了。",
+      "punchline": "学长拍拍我肩膀说，进厂倒是不难，难的是进去以后要经常在工位上熬大夜。",
+      "standup_instruct": "请用带着打工人调侃意味的脱口秀语气说，重点字吐字清脆。"
+    },
+    {
+      "item_id": "s1_pun_04",
+      "topic": "有理与有礼",
+      "category": "phonetic_pun",
+      "phonological_contrast": "exact_homophone",
+      "pun_keywords": [
+        "有理",
+        "有礼"
+      ],
+      "setup": "辩论社招新那天，学姐在台上信誓旦旦地跟大家讲，我们社团从来只认一件事，那就是有理走遍天下。",
+      "punchline": "轮到我上台答辩时忘带校园卡，门卫大叔才提醒我，同学，在这栋楼里还得有礼才行。",
+      "standup_instruct": "请用先一本正经、后突然抖出谐音包袱的脱口秀口吻说。"
+    },
+    {
+      "item_id": "s1_pun_05",
+      "topic": "知道与迟到",
+      "category": "phonetic_pun",
+      "phonological_contrast": "zh_sh_tone",
+      "pun_keywords": [
+        "知道",
+        "迟到"
+      ],
+      "setup": "每次小组讨论会定在早上九点，小王总在群里第一个回复收到，态度比谁都积极。",
+      "punchline": "后来我们才发现，他回的那句我知道了，连起来听其实就是我迟到了。",
+      "standup_instruct": "请用轻松调侃的脱口秀语气说，包袱处停顿利落、咬字明确。"
+    },
+    {
+      "item_id": "s1_pun_06",
+      "topic": "算账与酸爽",
+      "category": "phonetic_pun",
+      "phonological_contrast": "zh_z_retroflex",
+      "pun_keywords": [
+        "账",
+        "爽"
+      ],
+      "setup": "朋友请我吃刚开业的重庆老火锅，非说他最近在学理财，每顿饭都要亲自精打细算。",
+      "punchline": "结果结账时看清金额那一秒，他才明白什么叫账单不算清楚，心里照样酸爽。",
+      "standup_instruct": "请用幽默轻快的脱口秀语气说，最后两个谐音对比词读得干脆响亮。"
+    }
+  ],
+  "study2_personal_framing": [
+    {
+      "pair_id": "s2_pair_01",
+      "topic": "借充电器",
+      "setup_first": "我手机剩百分之二电量急着找充电器，借了室友桌上的插头用了一整晚。",
+      "punchline_first": "第二天早上室友看了一眼插头才提醒我，哥们儿，这根其实是你昨天借给我的。",
+      "setup_third": "有个同学手机剩百分之二电量急着找充电器，借了室友桌上的插头用了一整晚。",
+      "punchline_third": "第二天早上室友看了一眼插头才提醒他，哥们儿，这根其实是你昨天借给他的。",
+      "standup_instruct": "请用生动自然的脱口秀讲故事口吻说，带着生活荒诞感。"
+    },
+    {
+      "pair_id": "s2_pair_02",
+      "topic": "错把老师当同学",
+      "setup_first": "我开学第一天去上专业课，看见前排有个穿卫衣的背影，上去就拍肩膀问作业写完没有。",
+      "punchline_first": "对方转过身默默拿起讲台上的粉笔说，同学，作业是我昨晚刚布置的。",
+      "setup_third": "有个新生开学第一天去上专业课，看见前排有个穿卫衣的背影，上去就拍肩膀问作业写完没有。",
+      "punchline_third": "对方转过身默默拿起讲台上的粉笔说，同学，作业是我昨晚刚布置的。",
+      "standup_instruct": "请用生动自然的脱口秀讲故事口吻说，末尾带着尴尬又好笑的停顿。"
+    },
+    {
+      "pair_id": "s2_pair_03",
+      "topic": "图书馆占座",
+      "setup_first": "我期末周早上六点爬起来去图书馆占座，特意放了一本厚教材和一杯热豆浆宣示主权。",
+      "punchline_first": "中午回来看见座位还是空的，就是书旁边多了一张纸条写着，豆浆凉了，记得热热再喝。",
+      "setup_third": "有位同学期末周早上六点爬起来去图书馆占座，特意放了一本厚教材和一杯热豆浆宣示主权。",
+      "punchline_third": "中午回来他看见座位还是空的，就是书旁边多了一张纸条写着，豆浆凉了，记得热热再喝。",
+      "standup_instruct": "请用生动自然的脱口秀讲故事口吻说，体现意外反转。"
+    },
+    {
+      "pair_id": "s2_pair_04",
+      "topic": "快递柜取件",
+      "setup_first": "我站在小区快递柜前输了六遍取件码都提示错误，正准备给客服打电话投诉机器坏了。",
+      "punchline_first": "旁边大爷默默指了指屏幕右上角说，小伙子，你站的是丰巢，短信让你去的是菜鸟。",
+      "setup_third": "有个男生站在小区快递柜前输了六遍取件码都提示错误，正准备给客服打电话投诉机器坏了。",
+      "punchline_third": "旁边大爷默默指了指屏幕右上角说，小伙子，你站的是丰巢，短信让你去的是菜鸟。",
+      "standup_instruct": "请用生动自然的脱口秀讲故事口吻说，模仿大爷要松弛。"
+    },
+    {
+      "pair_id": "s2_pair_05",
+      "topic": "社恐拒绝推销",
+      "setup_first": "我鼓起勇气报名了校园口才表达社团，就想改掉自己从小到大不敢拒绝别人的毛病。",
+      "punchline_first": "面试官递过报名表问我还想不想再考虑一下，我脱口而出一个不字，他立马说太好了你被录取了。",
+      "setup_third": "有个社恐同学鼓起勇气报名了校园口才表达社团，就想改掉自己从小到大不敢拒绝别人的毛病。",
+      "punchline_third": "面试官递过报名表问他还想不想再考虑一下，他脱口而出一个不字，面试官立马说太好了你被录取了。",
+      "standup_instruct": "请用生动自然的脱口秀讲故事口吻说，节奏干脆。"
+    },
+    {
+      "pair_id": "s2_pair_06",
+      "topic": "理发店沟通",
+      "setup_first": "我去学校旁边理发店剪头发，进门前反复强调，只修一点点刘海，千万别剪太短。",
+      "punchline_first": "剪完摘下眼镜照镜子的那一刻，我发现理发师对一点点的理解，大概是把发际线往后挪了两厘米。",
+      "setup_third": "有个男生去学校旁边理发店剪头发，进门前反复强调，只修一点点刘海，千万别剪太短。",
+      "punchline_third": "剪完摘下眼镜照镜子的那一刻，他发现理发师对一点点的理解，大概是把发际线往后挪了两厘米。",
+      "standup_instruct": "请用生动自然的脱口秀讲故事口吻说，带一点无奈吐槽。"
+    },
+    {
+      "pair_id": "s2_pair_07",
+      "topic": "微信撤回失误",
+      "setup_first": "我深夜在寝室群里吐槽这门课作业多得离谱，发完三秒觉得不对劲，赶紧长按消息想点撤回。",
+      "punchline_first": "手指一抖按成了全选复制转发，而且第一条还顺手置顶在了有辅导员的年级大群里。",
+      "setup_third": "有个学生在深夜寝室群里吐槽这门课作业多得离谱，发完三秒觉得不对劲，赶紧长按消息想点撤回。",
+      "punchline_third": "他手指一抖按成了全选复制转发，而且第一条还顺手置顶在了有辅导员的年级大群里。",
+      "standup_instruct": "请用生动自然的脱口秀讲故事口吻说，后半句带出慌乱感。"
+    },
+    {
+      "pair_id": "s2_pair_08",
+      "topic": "共享单车赶课",
+      "setup_first": "我早上出门晚了十分钟，冲下楼扫了一辆看起来最崭新的共享单车准备狂飙去教学楼。",
+      "punchline_first": "骑出去五百米才觉得不对劲，这车虽然看着新，但脚蹬子踩十圈才相当于别人走两步。",
+      "setup_third": "有个同学早上出门晚了十分钟，冲下楼扫了一辆看起来最崭新的共享单车准备狂飙去教学楼。",
+      "punchline_third": "骑出去五百米他才觉得不对劲，这车虽然看着新，但脚蹬子踩十圈才相当于别人走两步。",
+      "standup_instruct": "请用生动自然的脱口秀讲故事口吻说，前后形成节奏反差。"
+    }
+  ],
+  "study3_pun_priming": [
+    {
+      "pair_id": "s3_pair_01",
+      "topic": "保温杯与保密",
+      "pun_keywords": [
+        "保温",
+        "保密"
+      ],
+      "setup_primed": "我室友买了个号称二十四小时锁住温度的高端保温杯，每天擦得锃亮，连开水都不舍得装太满。",
+      "setup_unprimed": "我室友最近花大价钱买了一个新水杯，平时每天放在桌子上擦得锃亮，看得比什么都金贵。",
+      "punchline": "我问他这杯子保温效果真有那么神吗，他压低声音说，保温倒一般，主要是用来给我的头发保密。",
+      "standup_instruct": "请用自然幽默的脱口秀口吻说，铺垫和反转衔接清晰。"
+    },
+    {
+      "pair_id": "s3_pair_02",
+      "topic": "下象棋悔棋",
+      "pun_keywords": [
+        "先走",
+        "悔你的"
+      ],
+      "setup_primed": "周末外甥来我家摆开象棋盘，非要抢着客气让我先走第一步，我以为他挺懂礼貌就先下了。",
+      "setup_unprimed": "周末外甥来我家玩耍，我们俩坐在客厅茶几旁边聊边下象棋，刚开了个头气氛还挺融洽。",
+      "punchline": "没过两秒他又问能不能悔一步棋，我说落子无悔，结果他直接拿起我的车说，那我悔你的。",
+      "standup_instruct": "请用生动俏皮的脱口秀口吻说，最后一句干脆利落。"
+    },
+    {
+      "pair_id": "s3_pair_03",
+      "topic": "厨艺与点餐",
+      "pun_keywords": [
+        "学会",
+        "点餐凑单"
+      ],
+      "setup_primed": "我报名了周末青年厨艺速成班，准备苦练刀工和颠勺，发誓一个月内做出一桌拿手好菜。",
+      "setup_unprimed": "我上个月周末报名参加了一个线下兴趣体验班，交完学费之后每天按时去教室跟着打卡。",
+      "punchline": "坚持去上了四节课，现在我已经彻底学会了一项核心厨艺，那就是用最短时间点餐凑单。",
+      "standup_instruct": "请用先期待后反转的脱口秀语气说，末尾轻快抖包袱。"
+    },
+    {
+      "pair_id": "s3_pair_04",
+      "topic": "高数挂科与高数",
+      "pun_keywords": [
+        "高数",
+        "高处"
+      ],
+      "setup_primed": "学长安慰我大一高数期末考不用太紧张，说只要跟着老师画的重点刷题，高分其实就在眼前。",
+      "setup_unprimed": "学长最近在宿舍门口碰见我，随便聊了几句大一上学期这几门期末考试的大概情况。",
+      "punchline": "我考完查成绩那天站在教学楼天台吹风才悟出来，高数之所以叫高数，是因为成绩总挂在高处。",
+      "standup_instruct": "请用略带幽默自嘲的脱口秀口吻说，谐音词吐字清楚。"
+    },
+    {
+      "pair_id": "s3_pair_05",
+      "topic": "代码无Bug与没运行",
+      "pun_keywords": [
+        "报错",
+        "没运行"
+      ],
+      "setup_primed": "我写完课程大作业最后一千行代码，怀着无比激动的心情点下测试按钮，祈祷一次性编译通过。",
+      "setup_unprimed": "我昨天晚上一个人在实验室坐着，好不容易把这次课程要求的所有作业材料整理完毕。",
+      "punchline": "看着终端屏幕上整整齐齐一行报错都没有，我刚想庆祝，才发现自己一直改的是备份文件，压根没运行。",
+      "standup_instruct": "请用先激动后泄气的脱口秀口吻说，节奏分明。"
+    },
+    {
+      "pair_id": "s3_pair_06",
+      "topic": "减肥与减重",
+      "pun_keywords": [
+        "轻了",
+        "钱包"
+      ],
+      "setup_primed": "我咬牙报了个高价减脂训练营，教练天天让我称体重，发誓一个月内必须让我明显轻下来。",
+      "setup_unprimed": "我前阵子周末在家附近逛了一圈，顺便办了一张看起来挺正规的会员服务卡。",
+      "punchline": "一个月期满我往秤上一站，体重一点没降，倒是结账刷卡那一瞬间，感觉整个人瞬间轻了不少，主要是钱包。",
+      "standup_instruct": "请用轻快幽默的脱口秀口吻说，末尾补刀自然。"
+    }
+  ],
+  "study4_real_openmic": [
+    {
+      "item_id": "s4_shopping_01",
+      "topic": "网购经历#1",
+      "script_topic": "shopping",
+      "category": "real_openmic",
+      "source_path": "examples/jyb_run_02/shopping.txt",
+      "source_sha256": "82a5fb13be4aa1ec4d4243522805f4f718f6bdd52a704128d8cad9403a7b36b1",
+      "source_pair_index": 0,
+      "setup": "先说这个满减凑单。每次看到“满三百减五十”，我的数学能力瞬间超越爱因斯坦。为了凑那五十块优惠，我能把购物车里八百年不用的东西全翻出来。",
+      "punchline": "最后我花了三百二买了双袜子、一个手机壳、还有一包据说能防脱发的洗发水。优惠了五十，但我的生活费被刺客捅了三百二。",
+      "standup_instruct": "请用接地气的大学生吐槽口吻说，带着精打细算后的自嘲与反差。"
+    },
+    {
+      "item_id": "s4_shopping_02",
+      "topic": "网购经历#2",
+      "script_topic": "shopping",
+      "category": "real_openmic",
+      "source_path": "examples/jyb_run_02/shopping.txt",
+      "source_sha256": "82a5fb13be4aa1ec4d4243522805f4f718f6bdd52a704128d8cad9403a7b36b1",
+      "source_pair_index": 1,
+      "setup": "最绝的是预售定金。付定金的时候我觉得自己特别聪明，十块钱锁住一个未来。付尾款那天我盯着账单，感觉那个未来是一辆失控的卡车。",
+      "punchline": "我花十块钱买了个期待，又花三百块买了个教训。商家说定金不退，我说那我的智商也不退，咱们扯平了。",
+      "standup_instruct": "请用接地气的大学生吐槽口吻说，带着精打细算后的自嘲与反差。"
+    },
+    {
+      "item_id": "s4_canteen_01",
+      "topic": "食堂选择#1",
+      "script_topic": "canteen",
+      "category": "real_openmic",
+      "source_path": "examples/jyb_run_02/canteen.txt",
+      "source_sha256": "c8a192d76188a76cad6e91e940292d039ccc12d9a7d452e6d54645efc913c9d3",
+      "source_pair_index": 0,
+      "setup": "我们学校食堂一层有十二个窗口，每个窗口上面挂着红色电子屏，滚动播放菜名和价格。但那天我盯着屏幕看了整整三分钟，最后打了一份和昨天一模一样的饭。",
+      "punchline": "这三分钟里，我脑子里跑马灯一样过完了从麻辣香锅到清淡小炒的全部可能性，最后选了个最不费脑子的——这哪是选择，这是用三分钟换一辈子纠结的幼稚账。",
+      "standup_instruct": "请用生动幽默的脱口秀吐槽口吻说，体现面对选择时的纠结与反转。"
+    },
+    {
+      "item_id": "s4_canteen_02",
+      "topic": "食堂选择#2",
+      "script_topic": "canteen",
+      "category": "real_openmic",
+      "source_path": "examples/jyb_run_02/canteen.txt",
+      "source_sha256": "c8a192d76188a76cad6e91e940292d039ccc12d9a7d452e6d54645efc913c9d3",
+      "source_pair_index": 1,
+      "setup": "后来我总结了一下，选择困难是有流程的。先看菜色，再看价格，最后瞟一眼打菜阿姨的手——如果她手抖得厉害，这个窗口直接排除。",
+      "punchline": "但问题是，看完这三个信息，我的大脑反而更乱了。因为菜色好的价格贵，价格便宜的看着没食欲，手不抖的阿姨打的肉像纸片一样薄。食堂用最原始的方式，教会了我什么叫“不可能三角”。",
+      "standup_instruct": "请用生动幽默的脱口秀吐槽口吻说，体现面对选择时的纠结与反转。"
+    },
+    {
+      "item_id": "s4_deadline_01",
+      "topic": "期末赶作业#1",
+      "script_topic": "deadline",
+      "category": "real_openmic",
+      "source_path": "examples/jyb_run_02/deadline.txt",
+      "source_sha256": "c1847d3a3989c4d7dac32763e35eff7dcf8c7b4eb5535fe7f34ac45261715451",
+      "source_pair_index": 0,
+      "setup": "各位同学，你们知道吗，这学期第十周，我终于下定决心，开始预习第一周的内容。",
+      "punchline": "坐在图书馆翻开课本的瞬间，我突然明白了一个道理——原来知识不是用来学的，是用来在期末考试前一周速成的。",
+      "standup_instruct": "请用大学生熬夜赶作业的轻松自嘲语气说，节奏明快、包袱清晰。"
+    },
+    {
+      "item_id": "s4_deadline_02",
+      "topic": "期末赶作业#2",
+      "script_topic": "deadline",
+      "category": "real_openmic",
+      "source_path": "examples/jyb_run_02/deadline.txt",
+      "source_sha256": "c1847d3a3989c4d7dac32763e35eff7dcf8c7b4eb5535fe7f34ac45261715451",
+      "source_pair_index": 2,
+      "setup": "今天我来分享一个真实的故事，开学那天，我在笔记本第一页郑重写下了本学期计划。",
+      "punchline": "第七周，我翻开那一页想更新计划的时候，发现那一页纸比我的前途还白。",
+      "standup_instruct": "请用大学生熬夜赶作业的轻松自嘲语气说，节奏明快、包袱清晰。"
+    },
+    {
+      "item_id": "s4_fitness_01",
+      "topic": "健身那些事#1",
+      "script_topic": "fitness",
+      "category": "real_openmic",
+      "source_path": "examples/jyb_run_02/fitness.txt",
+      "source_sha256": "7b7d03cdf7fdf5374430f91ead25c4bcc387afc1d12f472833b089ce7247b346",
+      "source_pair_index": 0,
+      "setup": "大二那年冬天，我站在学校门口那个健身房前，看着玻璃门里那些肌肉线条，我跟我自己说：看好了，这是你最后一次当弱鸡。",
+      "punchline": "然后我走进去，办了张年卡，掏钱的时候那叫一个痛快，感觉自己不是在消费，是在投资未来。",
+      "standup_instruct": "请用先满怀斗志、后自我调侃的脱口秀口吻说。"
+    },
+    {
+      "item_id": "s4_fitness_02",
+      "topic": "健身那些事#2",
+      "script_topic": "fitness",
+      "category": "real_openmic",
+      "source_path": "examples/jyb_run_02/fitness.txt",
+      "source_sha256": "7b7d03cdf7fdf5374430f91ead25c4bcc387afc1d12f472833b089ce7247b346",
+      "source_pair_index": 1,
+      "setup": "办完卡那天晚上，我躺在宿舍床上，脑子里全是计划：周一到周五，每天练一个部位，周六拉伸，周日拍照发朋友圈配文“自律给我自由”。",
+      "punchline": "我连朋友圈点赞的数目都预演好了，就差真的去一趟了。",
+      "standup_instruct": "请用先满怀斗志、后自我调侃的脱口秀口吻说。"
+    },
+    {
+      "item_id": "s4_groupwork_01",
+      "topic": "小组作业#1",
+      "script_topic": "groupwork",
+      "category": "real_openmic",
+      "source_path": "examples/jyb_run_02/groupwork.txt",
+      "source_sha256": "9074687d7dfb2a041044348e2ab3e82a2208342fd7c81e36f3b9dd2ebaff12f1",
+      "source_pair_index": 0,
+      "setup": "建群第一天，那叫一个热闹。群名要起得有创意，头像要统一风格，还有人专门发了个“很高兴和大家一组，一起加油！”配三个握拳表情。",
+      "punchline": "我当时差点以为我们组要冲击诺贝尔和平奖了，后来才知道，那只是暴风雨前最后的客套。",
+      "standup_instruct": "请用带着打工人与小组合作调侃意味的脱口秀口吻说，反差自然。"
+    },
+    {
+      "item_id": "s4_groupwork_02",
+      "topic": "小组作业#2",
+      "script_topic": "groupwork",
+      "category": "real_openmic",
+      "source_path": "examples/jyb_run_02/groupwork.txt",
+      "source_sha256": "9074687d7dfb2a041044348e2ab3e82a2208342fd7c81e36f3b9dd2ebaff12f1",
+      "source_pair_index": 1,
+      "setup": "然后开始分工。群里有人发了个腾讯文档，说“大家把自己想做的部分填一下哈，先到先得”。我点进去一看，好家伙，表格里前三行已经被填满了，剩下三个空位，旁边还贴心地标注了“（可选）”。",
+      "punchline": "那个括号比我们组长的头发还稀疏，我盯着它看了十分钟，终于明白什么叫“自由选择”的终极自由——你选不选，反正最后都是你的。",
+      "standup_instruct": "请用带着打工人与小组合作调侃意味的脱口秀口吻说，反差自然。"
+    }
+  ]
+}
