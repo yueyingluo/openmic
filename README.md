@@ -190,6 +190,7 @@ python -m openmic.humor_benchmark compare --index artifacts/cfunset/index.jsonl
 - [第一次项目分工会](docs/MEETING_01.md)
 - [真实模型 Smoke Test](docs/SMOKE_TEST.md)
 - [Dylan 贡献与使用](docs/DYLAN.md) · [微调与评测](docs/DYLAN_RESEARCH.md) · [给 CSW 的后续研究建议](docs/DYLAN_CSW.md)
+- [多口音与可控表演假设研究（CSW）](docs/CSW_DELIVERY_STUDY.md) · [实验脚本与结果](experiments/csw_delivery_study/README.md)
 - [协作规范](CONTRIBUTING.md)
 
 ## 历史音频实验
